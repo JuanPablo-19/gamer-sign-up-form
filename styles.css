@@ -1,0 +1,447 @@
+@font-face {
+    font-family: "jetbrains";
+    src: url(assets/fonts/jetbrains-mono/jetbrains-mono-variable.ttf);
+}
+
+@font-face {
+    font-family: "orbitron";
+    src: url(assets/fonts/orbitron/orbitron-variable.ttf);
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: hsl(214 37% 4%);
+    color: hsl(204 60% 97%);
+    display: flex;
+    margin: auto;
+    gap: 6rem;
+    width: 80%;
+    height: 100vh;
+    align-items: center;
+}
+
+
+/*---------------------------MAIN-----------------------------*/
+
+.section-reactiva{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    font-family: "orbitron";
+    gap: 1rem;
+    font-size: 0.8rem;
+}
+
+.section-reactiva p{
+    color: hsl(211 18% 68%);
+    font-family: "jetbrains";
+}
+
+.marca{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+    letter-spacing: 1px;
+}
+
+.logo{
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo p{
+    display: none;
+}
+
+
+.marca h1{
+    font-size: 4rem;
+    margin-top: 3rem;
+}
+
+.marca h1 span{
+    color: hsl(77 90% 59%);
+}
+
+.marca h2{
+    font-size: 2rem;
+    color: hsl(211 18% 68%);
+    text-transform: uppercase;
+}
+
+.separador{
+    border: 1px solid hsl(211 22% 24%);
+    width: 100%;
+    margin-top: 3rem;
+}
+
+.requisitos_cumplidos{
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+}
+
+#usuarioCel{
+    display: none;
+}
+
+.mensajes{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-transform: uppercase;
+}
+
+.fila{
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.linea-separadora{
+    flex: 1;
+    height: 1px;
+    background-color: hsl(211 22% 24%);
+}
+
+/*---------------------------FORM-----------------------------*/
+
+form{
+    flex: 0.7;
+    display: flex;
+    flex-direction: column;
+    font-family: "jetbrains";
+    background-color: hsl(210 39% 7%);
+    padding: 2rem;
+    color: hsl(211 18% 68%);
+    justify-content: center;
+    outline: 1px solid hsl(211 22% 24%);
+    font-size: 1rem;
+    position: relative;
+    font-size: 0.8rem;
+}
+
+#form-div{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 1rem;
+    font-size: 1rem;
+    position: relative;
+    font-size: 0.8rem;
+}
+
+form::before,
+form::after {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  border: 1px solid hsl(77 90% 59%); 
+}
+
+form::before {
+  top: 0;
+  left: 0;
+  border-right: none;
+  border-bottom: none;
+}
+
+form::after {
+  bottom: 0;
+  right: 0;
+  border-left: none;
+  border-top: none;
+}
+
+form a, .flecha{
+    color: hsl(77 90% 59%);
+}
+
+.form-fieldsMovil{
+    display: none;
+}
+
+
+.texto-error{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-header{
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 0;
+    border-bottom: 1px solid hsl(211 22% 24%);
+}
+
+.form-header h3{
+    color: hsl(204 60% 97%);
+}
+
+.input-form{
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: hsl(211 18% 68%);
+}
+
+.input{
+    padding: 0.8rem;
+    background-color: hsl(214 37% 4%);
+    border: none;
+    outline: 1px solid hsl(210 18% 42%);
+    color: hsl(208 49% 92%);
+}
+
+.input-error{
+    outline: 1px solid hsl(4 100% 74%) !important;
+}
+
+.error{
+    color: hsl(4 100% 74%) !important;
+}
+
+.ok{
+    color: hsl(204 60% 97%) !important;
+}
+
+.input:hover{
+    outline: 1px solid hsl(208 49% 92%);
+}
+
+input:focus{
+    border: 1px solid hsl(208 49% 92%);
+    outline: 2px solid hsl(77 90% 59%);
+    outline-offset: 1px;   
+}
+
+.campo-contra{
+    position: relative;
+    
+}
+
+.campo-contra input{
+    width: 100%;
+}
+
+.señaladores{
+    position: absolute;
+    right: 1px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0.5rem;
+}
+
+.textos-contra{
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+}
+
+.campo-contra img:focus{
+    outline: 2px solid hsl(77 90% 59%);
+}
+
+.campo-contra:hover{
+    cursor: pointer;
+}
+
+#error-contra{
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.verificacion-contra{
+    display: flex;
+    gap: 5px;
+    height: 2px;
+}
+
+.verificadores{
+    flex: 1;
+    background-color: hsl(210 18% 42%);
+}
+
+.terms{
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.terms input{
+    width: 1.5rem;
+    height: 1.5rem;
+    appearance: none;
+    background-color: hsl(214 37% 4%);
+    outline: 1px solid hsl(210 18% 42%);
+    cursor: pointer;
+}
+
+.terms input:checked{
+    background-image: url(assets/images/icon-tick-16.svg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: hsl(77 90% 59%);
+}
+
+.terms input:focus{
+    outline: 2px solid hsl(77 90% 59%);
+}
+
+.terms a:focus, .log-in a:focus{
+    outline: 2px solid hsl(77 90% 59%);
+    outline-offset: 2px;
+}
+
+form a:hover{
+    color: hsl(208 49% 92%);
+}
+
+.terms input:hover{
+    outline: 1px solid hsl(208 49% 92%);
+}
+
+.form-buttom{
+    padding: 0.8rem;
+    background-color: hsl(77 90% 59%);
+    border: none;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: 3px;
+    font-family: "jetbrains";
+}
+
+.form-buttom:hover{
+    background-color: hsl(208 49% 92%);
+    color: hsl(211 30% 13%);
+    cursor: pointer;
+    box-shadow: 4px 4px 0 hsl(77 67% 39%);
+}
+
+.form-buttom:focus{
+    outline: 2px solid hsl(77 90% 59%);
+    outline-offset: 3px;
+}
+
+.log-in{
+    text-align: center;
+}
+
+a{
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+    text-decoration-style: dotted;
+}
+
+
+#resultado{
+    display: none;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 12rem 0;
+}
+
+#resultado h2{
+    font-family: "orbitron";
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #fff;
+    font-size: 1.5rem;
+}
+
+#resultado img{
+    width: 64px;
+}
+
+#resultado p{
+    font-size: 1rem;
+}
+
+#resultado-operador{
+    color: hsl(77 90% 59%);
+}
+
+
+/*---------------------------FOOTER-----------------------------*/
+
+.attribution {
+    font-size: 0.6875rem;
+    text-align: center;
+    display: none;
+}
+
+.attribution a {
+    color: hsl(228, 45%, 44%);
+}
+
+
+/*---------------------------Media Quaries-----------------------------*/
+
+@media (max-width: 768px) {
+    body{
+        flex-direction: column;
+        gap: 2rem;
+        padding: 2rem 0;
+        width: 90%;
+    }
+
+    #contadorCel{
+        display: block;
+    }
+
+    .section-reactiva{
+        width: 100%;
+    }
+
+    .marca h1{
+        font-size: 2.5rem;
+        margin: 0;
+    }
+
+    .separador{
+        margin-top: 0.5rem;
+    }
+
+    #usuarioCel{
+        display: block;
+    }
+
+    #contador{
+        display: none;
+    }
+
+    form{
+        flex: 1;
+    }
+
+    .mensajes{
+        display: none;
+    }
+
+    #usuario{
+        display: none;
+    }
+
+    .form-fieldsMovil{
+        display: block;
+        text-transform: uppercase;
+    }
+
+    .form-fieldsCompu{
+        display: none;
+    }
+
+    #resultado{
+        margin: 0;
+    }
+}

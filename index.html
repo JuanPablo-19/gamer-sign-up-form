@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Frontend Mentor | Gamer sign-up form</title>
+  </head>
+
+  <body>
+    <!-- Brand column starts -->
+    <section class="section-reactiva">
+      <div class="marca">
+        <!-- NEONCORE logo -->
+        <div class="logo">
+          <img src="assets/images/logo.svg" />
+          <p id="contadorCel"><span id="numVerificadorCel">0</span>/5 READY</p>
+        </div>
+        <h1>
+          <span>//</span> JOIN THE <br />
+          NEXUS
+        </h1>
+        <p>INITIALIZE YOUR NEONCORE IDENTITY</p>
+        <div class="separador"></div>
+
+        <!-- Operator ID readout (on tablet and mobile it becomes a one-line strip: Operator ID + callsign) -->
+        <div class="requisitos_cumplidos">
+          <p>OPERATOR ID</p>
+          <!-- Dynamic: ready count, then "Provisioned" after success -->
+          <p id="contador"><span id="numVerificador">0</span>/5 READY</p>
+          <p id="usuarioCel">UNASSIGNED</p>
+        </div>
+        <!-- Dynamic: "Unassigned" until the callsign is valid, then the callsign -->
+        <h2 id="usuario">UNASSIGNED</h2>
+      </div>
+
+      <div class="mensajes">
+        <div class="fila">
+          <p>CALLSIGN</p>
+          <div class="linea-separadora"></div>
+          <p id="callsign">PENDING</p>
+        </div>
+        <div class="fila">
+          <p>EMAIL</p>
+          <div class="linea-separadora"></div>
+          <p id="email">PENDING</p>
+        </div>
+        <div class="fila">
+          <p>PASSWORD</p>
+          <div class="linea-separadora"></div>
+          <p id="password">PENDING</p>
+        </div>
+        <div class="fila">
+          <p>CONFIRM</p>
+          <div class="linea-separadora"></div>
+          <p id="confirm">PENDING</p>
+        </div>
+        <div class="fila">
+          <p>TERMS</p>
+          <div class="linea-separadora"></div>
+          <p id="terms">REQUIRED</p>
+        </div>
+      </div>
+
+      <!-- Dynamic: row statuses -->
+      <p hidden>OK</p>
+      <p hidden>Locked</p>
+
+      <!-- Dynamic: fault codes shown on a row when its field has an error -->
+      <p hidden>Missing</p>
+      <p hidden>Too short</p>
+      <p hidden>Too long</p>
+      <p hidden>Bad character</p>
+      <p hidden>Malformed</p>
+      <p hidden>Mismatch</p>
+    </section>
+
+    <!-- Brand column ends -->
+
+    <!-- Sign-up form starts -->
+    <form>
+      <div id="form-div">
+        <div class="form-header">
+          <h3>NEW OPERATOR</h3>
+          <p class="form-fieldsCompu">ALL FIELDS REQUIRED</p>
+          <!-- Mobile -->
+          <p class="form-fieldsMovil">All required</p>
+        </div>
+
+        <div class="input-form">
+          <p><span class="flecha">></span> CALLSIGN</p>
+          <div class="campo-contra">
+            <input
+              id="input-callsign"
+              class="input"
+              type="text"
+              placeholder="e.g. Vortex_07"
+              maxlength="20"
+            />
+            <div class="señaladores">
+              <img id="paloma1" src="assets/images/icon-tick-20.svg" hidden />
+            </div>
+          </div>
+          <div class="texto-error">
+            <img
+              class="img-error"
+              id="img-error1"
+              src="assets/images/icon-alert.svg"
+              hidden
+            />
+            <p id="txt-callsign">3–20 characters: letters, numbers, _ or -</p>
+          </div>
+
+          <p hidden>Enter a callsign</p>
+          <p hidden>Use at least 3 characters</p>
+          <p hidden>Use 20 characters or fewer</p>
+          <p hidden>Use letters, numbers, _ or - only</p>
+        </div>
+
+        <div class="input-form">
+          <p><span class="flecha">></span> EMAIL</p>
+          <div class="campo-contra">
+            <input
+              id="input-email"
+              class="input"
+              type="email"
+              placeholder="you@example.com"
+            />
+            <div class="señaladores">
+              <img id="paloma2" src="assets/images/icon-tick-20.svg" hidden />
+            </div>
+          </div>
+          <div class="texto-error">
+            <img
+              class="img-error"
+              id="img-error2"
+              src="assets/images/icon-alert.svg"
+              hidden
+            />
+
+            <p id="txt-email" hidden>
+              Enter a valid email, like you@example.com
+            </p>
+          </div>
+          <p hidden>Enter your email</p>
+        </div>
+
+        <div class="input-form">
+          <p><span class="flecha">></span> PASSWORD</p>
+          <div class="campo-contra">
+            <input id="input-password" class="input" type="password" />
+            <div class="señaladores">
+              <img id="paloma3" src="assets/images/icon-tick-20.svg" hidden />
+              <img
+                src="assets/images/icon-eye.svg"
+                alt="mostrar contraseña"
+                tabindex="0"
+                id="ojo1"
+              />
+            </div>
+          </div>
+          <!-- Show / hide password button -->
+          <div class="verificacion-contra">
+            <div id="primero" class="verificadores"></div>
+            <div id="segundo" class="verificadores"></div>
+            <div id="tercero" class="verificadores"></div>
+            <div id="cuarto" class="verificadores"></div>
+          </div>
+          <div class="texto-error">
+            <img
+              class="img-error"
+              id="img-error3"
+              src="assets/images/icon-alert.svg"
+              hidden
+            />
+            <div class="textos-contra">
+              <p id="txt-password">At least 8 characters</p>
+              <p hidden id="error-contra">Weak</p>
+            </div>
+          </div>
+          <!-- Dynamic: password strength -->
+
+          <p hidden>Fair</p>
+          <p hidden>Good</p>
+          <p hidden>Strong</p>
+          <p hidden>Enter a password</p>
+          <p hidden>Use at least 8 characters</p>
+        </div>
+
+        <div class="input-form">
+          <p><span class="flecha">></span> CONFIRM PASSWORD</p>
+          <div class="campo-contra">
+            <input id="input-confirm" class="input" type="password" />
+            <div class="señaladores">
+              <img id="paloma4" src="assets/images/icon-tick-20.svg" hidden />
+              <img
+                src="assets/images/icon-eye.svg"
+                alt="mostrar contraseña"
+                tabindex="0"
+                id="ojo2"
+              />
+            </div>
+          </div>
+          <div class="texto-error">
+            <img
+              class="img-error"
+              id="img-error4"
+              src="assets/images/icon-alert.svg"
+              hidden
+            />
+            <p id="txt-confirm" hidden>Passwords don't match</p>
+          </div>
+        </div>
+
+        <div class="input-form">
+          <div class="terms">
+            <input id="input-terms" type="checkbox" />
+            <p>
+              I accept the <a href="#">Terms</a> and
+              <a href="#">Privacy Policy.</a>
+            </p>
+          </div>
+          <div class="texto-error">
+            <img
+              class="img-error"
+              id="img-error5"
+              src="assets/images/icon-alert.svg"
+              hidden
+            />
+            <p id="txt-terms" hidden>Accept the terms to continue</p>
+          </div>
+        </div>
+
+        <button class="form-buttom" id="btn-form" type="submit">
+          Initialize account
+        </button>
+        <!-- Loading -->
+        <button hidden>Transmitting_</button>
+
+        <p class="log-in">Already an operator? <a href="#">Log in</a></p>
+      </div>
+
+      <div id="resultado">
+        <img src="assets/images/icon-hex-check.svg" />
+        <h2><span class="flecha">//</span> Handshake complete</h2>
+        <p>
+          Operator <span id="resultado-operador">[callsign]</span> provisioned.
+          Your account is ready.
+        </p>
+        <button class="form-buttom">Continue to log in</button>
+      </div>
+    </form>
+
+    <!-- Sign-up form ends -->
+
+    <!-- Success view starts -->
+
+    <!-- Success view ends -->
+
+    <footer class="attribution">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+      Coded by <a href="#">Your Name Here</a>.
+    </footer>
+    <script src="codigo.js"></script>
+  </body>
+</html>
